@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.2.24",
+    "lastTouchedAt": "2026-02-26T15:38:42.983Z"
+  },
+  "wizard": {
+    "lastRunAt": "2026-02-26T02:45:17.539Z",
+    "lastRunVersion": "2026.2.24",
+    "lastRunCommand": "configure",
+    "lastRunMode": "local"
+  },
+  "auth": {
+    "profiles": {
+      "google-gemini-cli:zhangxinpei0708@gmail.com": {
+        "provider": "google-gemini-cli",
+        "mode": "oauth",
+        "email": "zhangxinpei0708@gmail.com"
+      }
+    }
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {}
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "google-gemini-cli/gemini-3-pro-preview",
+        "fallbacks": [
+          "google-gemini-cli/gemini-3-flash-preview"
+        ]
+      },
+      "models": {
+        "google-gemini-cli/gemini-3-pro-preview": {},
+        "google-gemini-cli/gemini-3-flash-preview": {}
+      },
+      "workspace": "/root/.openclaw/workspace",
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 8
+      }
+    }
+  },
+  "tools": {
+    "sessions": {
+      "visibility": "all"
+    }
+  },
+  "messages": {
+    "ackReactionScope": "group-mentions"
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "hooks": {
+    "internal": {
+      "enabled": true,
+      "entries": {
+        "session-memory": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "channels": {
+    "whatsapp": {
+      "enabled": true,
+      "dmPolicy": "allowlist",
+      "selfChatMode": true,
+      "allowFrom": [
+        "+8615682990708"
+      ],
+      "groupPolicy": "allowlist",
+      "debounceMs": 0,
+      "mediaMaxMb": 50
+    },
+    "telegram": {
+      "enabled": true,
+      "dmPolicy": "pairing",
+      "botToken": "8484155693:AAHJGTlABxCBdt-IY7I30e3laa1c7jFVx50",
+      "groupPolicy": "allowlist",
+      "streaming": "on"
+    },
+    "feishu": {
+      "enabled": true,
+      "appId": "cli_a9115fb88378dbc4",
+      "appSecret": "ExYEv0YEK2Y04g5orNaA0eJxpVpb2NqZ",
+      "domain": "feishu",
+      "groupPolicy": "open"
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": "0e06cd1af3f8a3a5cad5bffa6ae611e8b06be161e9485665"
+    }
+  },
+  "plugins": {
+    "load": {
+      "paths": [
+        "/root/.openclaw/workspace/plugins/memory-lancedb-pro"
+      ]
+    },
+    "slots": {
+      "memory": "memory-lancedb-pro"
+    },
+    "entries": {
+      "memory-lancedb-pro": {
+        "enabled": true,
+        "config": {
+          "embedding": {
+            "apiKey": "jina_a828355fc1cc40fd80b995ab0a3eb16edYOIxM4Vpm4HyHjYoKMhpRkMf0gp",
+            "model": "jina-embeddings-v5-text-small",
+            "baseURL": "https://api.jina.ai/v1",
+            "dimensions": 1024
+          }
+        }
+      },
+      "google-gemini-cli-auth": {
+        "enabled": true
+      },
+      "feishu": {
+        "enabled": true
+      },
+      "telegram": {
+        "enabled": true
+      },
+      "whatsapp": {
+        "enabled": true
+      }
+    },
+    "installs": {
+      "feishu": {
+        "source": "npm",
+        "spec": "@openclaw/feishu",
+        "installPath": "/root/.openclaw/extensions/feishu",
+        "version": "2026.2.24"
+      }
+    }
+  }
+}
